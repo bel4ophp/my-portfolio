@@ -433,13 +433,13 @@ const experience = [
       <ul class="mt-10 flex flex-wrap gap-x-8 gap-y-3">
         <li>
           <a
-            href="https://github.com/bel4onzz"
+            href="https://github.com/bel4ophp"
             rel="me noopener"
             target="_blank"
             class="link-rule focus-visible:outline-primary text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4"
           >
             GitHub
-            <span class="sr-only">profile, bel4onzz (opens in new tab)</span>
+            <span class="sr-only">profile, bel4ophp (opens in new tab)</span>
             <span aria-hidden="true">&nearr;</span>
           </a>
         </li>
