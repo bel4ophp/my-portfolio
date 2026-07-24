@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# No sitemap: this is a single URL, so a sitemap adds nothing a crawler
+# does not already get from the homepage.

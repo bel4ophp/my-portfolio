@@ -1,0 +1,21 @@
+# Dependencies — reinstalled from the lockfile, never committed
+node_modules/
+
+# Build output — CI rebuilds it on every deploy, so it would only ever conflict
+dist/
+
+# Local env and tooling
+*.local
+.env
+.env.*
+!.env.example
+.claude/
+.claude/settings.local.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor cruft
+.DS_Store
+.vscode/

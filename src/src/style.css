@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Self-hosted variable fonts (no third-party CDN). `wght` only, so one file covers
+   every weight used. */
+@import "@fontsource-variable/playfair-display/wght.css";
+@import "@fontsource-variable/inter/wght.css";
+
+@plugin "daisyui" {
+  themes: lemonade --default, dark --prefersdark;
+}
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-serif: "Playfair Display Variable", Georgia, serif;
+}
+
+/* Sticky header offset, so anchor jumps don't park headings under the nav bar. */
+:root {
+  --header-h: 4rem;
+}
+
+section[id] {
+  scroll-margin-top: var(--header-h);
+}
+
+/* Dark page background: a centred glow rather than a flat fill.
+   daisyUI paints the root with `background-color: var(--root-bg)`, so --root-bg can only
+   ever hold a colour — the gradient has to ride on background-image. --root-bg stays the
+   gradient's outermost stop so the two agree wherever daisyUI uses the colour on its own
+   (notably the scroll-lock backdrop it mixes when a modal opens).
+   `fixed` keeps the circle centred on the viewport; without it the centre lands halfway
+   down the whole document and the glow is invisible above the fold. */
+[data-theme='dark'] {
+  --root-bg: #0b0f16;
+  /* background-image: radial-gradient(
+    circle at center,
+    #1a1f2a 0%,
+    #12161f 45%,
+    #0b0f16 100%
+  ); */
+  /* background-repeat: no-repeat; */
+  /* background-attachment: fixed; */
+}
+
+[data-theme='lemonade'] {
+  /* --root-bg: #F4F4F2; */
+  /* background-image: radial-gradient(
+    circle at center,
+    #FAFAF9 0%,
+    #F4F4F2 55%,
+    #ECECE9 100%
+  );
+  background-repeat: no-repeat;
+  background-attachment: fixed; */
+}
+
+/* Sections take focus programmatically on anchor nav so the keyboard doesn't stay
+   stranded in the nav. The heading is the visible cue, so the section's own outline
+   would only be noise. Interactive elements keep their focus rings. */
+section[id]:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* daisyUI animates a collapse open by transitioning grid-template-rows, which is motion
+   the reduced-motion preference covers. Cut the transition, keep the open/close. */
+@media (prefers-reduced-motion: reduce) {
+  .collapse,
+  .collapse-content {
+    transition: none;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Editorial display type: tight tracking and leading only read well at large sizes,
+   so this is scoped to the headings that use it rather than set globally. */
+.display {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+/* Understated CTA from the reference: label sitting on a rule, not a filled button.
+   Uses border rather than text-decoration so the rule can sit further from the text. */
+.link-rule {
+  display: inline-block;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid currentColor;
+}

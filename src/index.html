@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--
+      The hero portrait is the LCP element. Preload whichever theme is likely to render,
+      so it starts downloading before the bundle parses. The other still loads normally,
+      which is what keeps the theme toggle instant.
+
+      Keyed to prefers-color-scheme rather than the stored choice, since a media attribute
+      cannot read localStorage. A visitor who manually overrode the theme gets a slightly
+      late portrait on that one page view; the common case is correct.
+
+      Four candidates, one per theme per breakpoint, and the compound media queries mean
+      exactly one of these ever fires. Portrait.vue draws these as CSS backgrounds, so the
+      preload scanner cannot find them in markup — nothing starts these fetches early
+      except these tags, which makes them load-bearing for LCP rather than an optimisation.
+
+      64rem is Tailwind's `lg` and is repeated in Portrait.vue's breakpoint. The two have
+      to move together, or a phone preloads art it will not paint.
+    -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/mobile-light.webp"
+      media="(prefers-color-scheme: light) and (max-width: 63.999rem)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/mobile-dark.webp"
+      media="(prefers-color-scheme: dark) and (max-width: 63.999rem)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/portrait.webp"
+      media="(prefers-color-scheme: light) and (min-width: 64rem)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/portrait-dark.webp"
+      media="(prefers-color-scheme: dark) and (min-width: 64rem)"
+    />
+
+    <!--
+      Every tag below is deliberately static. This is a client-rendered SPA, so social
+      and chat crawlers (LinkedIn, X, Slack, Discord) only ever read this file. Setting
+      any of these from a Vue component at runtime makes them invisible to those crawlers.
+
+      Canonical, og:url and og:image all sit on the apex bel4o.dev. Keep them on that exact
+      origin — mixing apex and www splits the ranking signal. Relative paths break previews;
+      these must stay absolute.
+
+      The custom domain is held by src/public/CNAME. Vite copies public/ through verbatim,
+      so it lands in dist/ and survives each Pages publish; delete it and GitHub Pages
+      reverts to the github.io host, stranding every URL below.
+    -->
+    <title>Aleksandar Vasilevski — PHP, Laravel &amp; DevOps</title>
+    <meta
+      name="description"
+      content="Backend developer with eight years in PHP, Laravel, and Vue.js, now moving into DevOps — Docker, CI/CD, and cloud infrastructure. Based in Skopje, North Macedonia."
+    />
+    <link rel="canonical" href="https://bel4o.dev/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bel4o.dev/" />
+    <meta property="og:title" content="Aleksandar Vasilevski — PHP, Laravel &amp; DevOps" />
+    <meta
+      property="og:description"
+      content="Eight years building web applications in PHP, Laravel, and Vue.js — and containerising, automating, and deploying them. Now moving into DevOps."
+    />
+    <!-- 1200x630. This image is the entire preview card; treat it as a deliverable. -->
+    <meta property="og:image" content="https://bel4o.dev/og-image.png" />
+    <!-- Declared so crawlers can reserve the card's space before the image arrives. These
+         must track the real file: 1730x909 today, a hair wider than the canonical 1.91:1,
+         which crops to nothing worth noticing. -->
+    <meta property="og:image:width" content="1730" />
+    <meta property="og:image:height" content="909" />
+    <meta property="og:image:alt" content="Aleksandar Vasilevski, PHP and Laravel developer" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!--
+      `image` matters more here than it looks. The portrait is painted as a CSS background
+      rather than an <img>, so it is invisible to Google Images and to anything scraping the
+      DOM for a photo of the person. This tag is now the only machine-readable statement
+      that this page has a portrait and who it depicts. Absolute URL, like every other one
+      in this file — relative paths are not resolved by consumers of structured data.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Aleksandar Vasilevski",
+        "jobTitle": ["PHP & Laravel Developer", "Backend Developer"],
+        "description": "Backend developer with eight years in PHP and Laravel across ERP, CRM, and SaaS platforms, now moving into DevOps — Docker, CI/CD, and cloud infrastructure.",
+        "url": "https://bel4o.dev/",
+        "image": "https://bel4o.dev/portrait.webp",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Skopje",
+          "addressCountry": "MK"
+        },
+        "knowsAbout": [
+          "PHP",
+          "Laravel",
+          "Eloquent ORM",
+          "MySQL",
+          "PostgreSQL",
+          "Redis",
+          "REST APIs",
+          "Vue.js",
+          "TypeScript",
+          "JavaScript",
+          "Docker",
+          "Nginx",
+          "Linux",
+          "Git",
+          "CI/CD",
+          "GitHub Actions",
+          "AWS",
+          "DigitalOcean",
+          "Laravel Forge",
+          "DevOps",
+          "PHPUnit",
+          "CodeIgniter",
+          "Serverless",
+          "Microservices",
+          "Infrastructure as Code",
+          "Python"
+        ],
+        "sameAs": [
+          "https://github.com/bel4onzz",
+          "https://github.com/bel4ophp",
+          "https://www.linkedin.com/in/aleksandar-vasilevski-74063697"
+        ]
+      }
+    </script>
+
+    <!--
+      Runs before first paint so the correct theme is already on <html>. Without this the
+      page paints light, then snaps to dark once Vue mounts. Inline and blocking on purpose.
+    -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          document.documentElement.setAttribute(
+            'data-theme',
+            stored || (prefersDark ? 'dark' : 'light')
+          )
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light')
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+services:
+  vite:
+    build:
+      context: .
+      dockerfile: dockerfiles/node.dockerfile
+    working_dir: /app
+    command: ['npm', 'run', 'dev']
+    volumes:
+      - ./src:/app
+    ports:
+      - '5173:5173'
+  npm:
+    build:
+      context: .
+      dockerfile: dockerfiles/node.dockerfile
+    working_dir: /app
+    volumes:
+      - ./src:/app
+  # Local preview of the real production bundle (Vite build -> nginx), NOT part of
+  # deployment: GitHub Pages rebuilds from source in CI and serves dist/ itself, so this
+  # nginx never ships anywhere. Its value is that `docker compose up vite` is the dev
+  # server — unminified, HMR, dev asset paths — which is not what visitors get. This is
+  # the actual minified bundle, so it catches the class of bug that only appears in
+  # production: a mask that minifies wrong, a font that 404s under hashed paths, a
+  # base-path mistake. Uncomment and `docker compose --profile prod up --build server`
+  # to eyeball the built output on :8080 before pushing.
+  #
+  # server:
+  #   build:
+  #     context: .
+  #     dockerfile: dockerfiles/vue.dockerfile
+  #   ports:
+  #     - '8080:80'
+  #   profiles:
+  #     - prod
