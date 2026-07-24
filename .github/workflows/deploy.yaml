@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   # Lets you re-deploy from the Actions tab without pushing a commit
   workflow_dispatch:
 
