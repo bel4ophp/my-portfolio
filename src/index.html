@@ -21,10 +21,15 @@
 
       64rem is Tailwind's `lg` and is repeated in Portrait.vue's breakpoint. The two have
       to move together, or a phone preloads art it will not paint.
+
+      fetchpriority="high" on each: the portrait is the LCP element, so it should win the
+      bandwidth race against the CSS and JS bundles. Only one preload ever fires (the media
+      queries are mutually exclusive), so raising all four raises exactly one per view.
     -->
     <link
       rel="preload"
       as="image"
+      fetchpriority="high"
       type="image/webp"
       href="/mobile-light.webp"
       media="(prefers-color-scheme: light) and (max-width: 63.999rem)"
@@ -32,6 +37,7 @@
     <link
       rel="preload"
       as="image"
+      fetchpriority="high"
       type="image/webp"
       href="/mobile-dark.webp"
       media="(prefers-color-scheme: dark) and (max-width: 63.999rem)"
@@ -39,6 +45,7 @@
     <link
       rel="preload"
       as="image"
+      fetchpriority="high"
       type="image/webp"
       href="/portrait.webp"
       media="(prefers-color-scheme: light) and (min-width: 64rem)"
@@ -46,6 +53,7 @@
     <link
       rel="preload"
       as="image"
+      fetchpriority="high"
       type="image/webp"
       href="/portrait-dark.webp"
       media="(prefers-color-scheme: dark) and (min-width: 64rem)"
@@ -73,7 +81,7 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bel4o.dev/" />
-    <meta property="og:title" content="Aleksandar Vasilevski — PHP, Laravel &amp; DevOps" />
+    <meta property="og:title" content="Aleksandar Vasilevski — PHP Developer" />
     <meta
       property="og:description"
       content="Eight years building web applications in PHP, Laravel, and Vue.js — and containerising, automating, and deploying them. Now moving into DevOps."
@@ -101,7 +109,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Aleksandar Vasilevski",
-        "jobTitle": ["PHP Developer, Laravel Developer", "Backend Developer"],
+        "jobTitle": ["PHP Developer", "Laravel Developer", "Backend Developer"],
         "description": "Backend developer with eight years in PHP and Laravel across ERP, CRM, and SaaS platforms, now moving into DevOps — Docker, CI/CD, and cloud infrastructure.",
         "url": "https://bel4o.dev/",
         "image": "https://bel4o.dev/portrait.webp",
