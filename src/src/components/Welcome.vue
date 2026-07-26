@@ -207,7 +207,6 @@ const experience = [
       'Containerised the development environment with Docker.',
       'Added Memcached on the application server, caching the expensive ERP reports and queries that dominated page load.',
     ],
-    // TODO: you told me GitHub Actions but the badge here said GitLab — confirm which.
     stack: [
       'PHP',
       'CodeIgniter',
@@ -358,7 +357,7 @@ const experience = [
 
           <ul v-if="job.stack.length" class="mt-6 flex flex-wrap gap-2">
             <li v-for="tech in job.stack" :key="tech">
-              <span class="badge badge-soft badge-primary badge-sm">{{ tech }}</span>
+              <span class="badge badge-outline badge-sm">{{ tech }}</span>
             </li>
           </ul>
         </li>
