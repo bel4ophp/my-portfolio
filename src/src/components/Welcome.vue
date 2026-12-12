@@ -237,7 +237,7 @@ const experience = [
       <div class="text-base-content/70 mt-6 space-y-5 text-base leading-relaxed sm:mt-8 sm:space-y-6 sm:text-lg">
         <p>
           A backend developer experienced in PHP and Laravel, building and maintaining
-          the web applications behind ERP, SaaS, and e-commerce platforms.
+          the web applications behind ERP, CRM, SaaS, and e-commerce platforms.
         </p>
         <p>
           For most of that time I've also been the one containerising those applications and
@@ -432,7 +432,7 @@ const experience = [
       <ul class="mt-10 flex flex-wrap gap-x-8 gap-y-3">
         <li>
           <a
-            href="https://github.com/bel4ophp"
+            href="https://github.com/bel4onzz"
             rel="me noopener"
             target="_blank"
             class="link-rule focus-visible:outline-primary text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4"
